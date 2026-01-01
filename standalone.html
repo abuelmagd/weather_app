@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egyptian Cities Weather</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        #searchInput {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            outline: none;
+            transition: box-shadow 0.3s ease;
+        }
+
+        #searchInput:focus {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .weather-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .weather-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .city-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .city-icon {
+            font-size: 1.3rem;
+        }
+
+        .temp-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .temp-box {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 0 5px;
+        }
+
+        .temp-high {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .temp-low {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .temp-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .temp-value {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .no-results {
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .weather-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ Egyptian Cities Weather</h1>
+            <p class="subtitle">Today's Temperature Forecast</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search for a city..." />
+        </div>
+
+        <div id="weatherGrid" class="weather-grid">
+            <!-- Weather cards will be dynamically generated here -->
+        </div>
+
+        <footer>
+            <p>Egyptian Meteorological Authority Data</p>
+        </footer>
+    </div>
+
+    <script>
+        // Egyptian Cities Weather Data
+        const weatherData = [
+            { city: "القاهرة", cityEn: "Cairo", high: 28, low: 16 },
+            { city: "الإسكندرية", cityEn: "Alexandria", high: 26, low: 18 },
+            { city: "الجيزة", cityEn: "Giza", high: 28, low: 16 },
+            { city: "الأقصر", cityEn: "Luxor", high: 35, low: 20 },
+            { city: "أسوان", cityEn: "Aswan", high: 37, low: 22 },
+            { city: "بورسعيد", cityEn: "Port Said", high: 25, low: 17 },
+            { city: "السويس", cityEn: "Suez", high: 27, low: 17 },
+            { city: "الإسماعيلية", cityEn: "Ismailia", high: 27, low: 16 },
+            { city: "طنطا", cityEn: "Tanta", high: 27, low: 16 },
+            { city: "المنصورة", cityEn: "Mansoura", high: 27, low: 16 },
+            { city: "الزقازيق", cityEn: "Zagazig", high: 28, low: 16 },
+            { city: "أسيوط", cityEn: "Asyut", high: 32, low: 18 },
+            { city: "الفيوم", cityEn: "Fayoum", high: 29, low: 16 },
+            { city: "الغردقة", cityEn: "Hurghada", high: 30, low: 21 },
+            { city: "شرم الشيخ", cityEn: "Sharm El Sheikh", high: 29, low: 20 },
+            { city: "دمياط", cityEn: "Damietta", high: 25, low: 17 },
+            { city: "بني سويف", cityEn: "Beni Suef", high: 30, low: 17 },
+            { city: "المنيا", cityEn: "Minya", high: 31, low: 17 },
+            { city: "سوهاج", cityEn: "Sohag", high: 33, low: 18 },
+            { city: "قنا", cityEn: "Qena", high: 34, low: 19 },
+            { city: "مرسى مطروح", cityEn: "Marsa Matruh", high: 24, low: 16 },
+            { city: "العريش", cityEn: "Arish", high: 25, low: 16 },
+            { city: "كفر الشيخ", cityEn: "Kafr El Sheikh", high: 26, low: 16 },
+            { city: "الدقهلية", cityEn: "Dakahlia", high: 27, low: 16 },
+            { city: "البحيرة", cityEn: "Beheira", high: 27, low: 17 },
+            { city: "القليوبية", cityEn: "Qalyubia", high: 28, low: 16 },
+            { city: "المحلة الكبرى", cityEn: "Mahalla", high: 27, low: 16 },
+            { city: "دمنهور", cityEn: "Damanhur", high: 27, low: 17 },
+            { city: "أسيوط الجديدة", cityEn: "New Asyut", high: 32, low: 18 },
+            { city: "طور سيناء", cityEn: "Tur Sinai", high: 28, low: 19 }
+        ];
+
+        // Main application logic
+        document.addEventListener('DOMContentLoaded', function() {
+            const weatherGrid = document.getElementById('weatherGrid');
+            const searchInput = document.getElementById('searchInput');
+
+            // Function to create a weather card
+            function createWeatherCard(cityData) {
+                const card = document.createElement('div');
+                card.className = 'weather-card';
+
+                card.innerHTML = `
+                    <div class="city-name">
+                        <span class="city-icon">📍</span>
+                        <div>
+                            <div>${cityData.city}</div>
+                            <div style="font-size: 0.9rem; color: #666; font-weight: normal;">${cityData.cityEn}</div>
+                        </div>
+                    </div>
+                    <div class="temp-container">
+                        <div class="temp-box temp-high">
+                            <div class="temp-label">High</div>
+                            <div class="temp-value">${cityData.high}°C</div>
+                        </div>
+                        <div class="temp-box temp-low">
+                            <div class="temp-label">Low</div>
+                            <div class="temp-value">${cityData.low}°C</div>
+                        </div>
+                    </div>
+                `;
+
+                return card;
+            }
+
+            // Function to render weather cards
+            function renderWeatherCards(data) {
+                weatherGrid.innerHTML = '';
+
+                if (data.length === 0) {
+                    weatherGrid.innerHTML = `
+                        <div class="no-results">
+                            No cities found matching your search.
+                        </div>
+                    `;
+                    return;
+                }
+
+                data.forEach(cityData => {
+                    const card = createWeatherCard(cityData);
+                    weatherGrid.appendChild(card);
+                });
+            }
+
+            // Function to filter cities based on search
+            function filterCities(searchTerm) {
+                const filtered = weatherData.filter(city => {
+                    const searchLower = searchTerm.toLowerCase();
+                    return city.city.includes(searchTerm) ||
+                           city.cityEn.toLowerCase().includes(searchLower);
+                });
+                return filtered;
+            }
+
+            // Search input event listener
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value;
+                const filteredData = filterCities(searchTerm);
+                renderWeatherCards(filteredData);
+            });
+
+            // Initial render - display all cities
+            renderWeatherCards(weatherData);
+        });
+    </script>
+</body>
+</html>
