@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egyptian Cities Weather</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ Egyptian Cities Weather</h1>
+            <p class="subtitle">Today's Temperature Forecast</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search for a city..." />
+        </div>
+
+        <div id="weatherGrid" class="weather-grid">
+            <!-- Weather cards will be dynamically generated here -->
+        </div>
+
+        <footer>
+            <p>Egyptian Meteorological Authority Data</p>
+        </footer>
+    </div>
+
+    <script src="weatherData.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+// Egyptian Cities Weather Data
+// Update these values based on the actual data from the image
+
+const weatherData = [
+    { city: "القاهرة", cityEn: "Cairo", high: 28, low: 16 },
+    { city: "الإسكندرية", cityEn: "Alexandria", high: 26, low: 18 },
+    { city: "الجيزة", cityEn: "Giza", high: 28, low: 16 },
+    { city: "الأقصر", cityEn: "Luxor", high: 35, low: 20 },
+    { city: "أسوان", cityEn: "Aswan", high: 37, low: 22 },
+    { city: "بورسعيد", cityEn: "Port Said", high: 25, low: 17 },
+    { city: "السويس", cityEn: "Suez", high: 27, low: 17 },
+    { city: "الإسماعيلية", cityEn: "Ismailia", high: 27, low: 16 },
+    { city: "طنطا", cityEn: "Tanta", high: 27, low: 16 },
+    { city: "المنصورة", cityEn: "Mansoura", high: 27, low: 16 },
+    { city: "الزقازيق", cityEn: "Zagazig", high: 28, low: 16 },
+    { city: "أسيوط", cityEn: "Asyut", high: 32, low: 18 },
+    { city: "الفيوم", cityEn: "Fayoum", high: 29, low: 16 },
+    { city: "الغردقة", cityEn: "Hurghada", high: 30, low: 21 },
+    { city: "شرم الشيخ", cityEn: "Sharm El Sheikh", high: 29, low: 20 },
+    { city: "دمياط", cityEn: "Damietta", high: 25, low: 17 },
+    { city: "بني سويف", cityEn: "Beni Suef", high: 30, low: 17 },
+    { city: "المنيا", cityEn: "Minya", high: 31, low: 17 },
+    { city: "سوهاج", cityEn: "Sohag", high: 33, low: 18 },
+    { city: "قنا", cityEn: "Qena", high: 34, low: 19 },
+    { city: "مرسى مطروح", cityEn: "Marsa Matruh", high: 24, low: 16 },
+    { city: "العريش", cityEn: "Arish", high: 25, low: 16 },
+    { city: "كفر الشيخ", cityEn: "Kafr El Sheikh", high: 26, low: 16 },
+    { city: "الدقهلية", cityEn: "Dakahlia", high: 27, low: 16 },
+    { city: "البحيرة", cityEn: "Beheira", high: 27, low: 17 },
+    { city: "القليوبية", cityEn: "Qalyubia", high: 28, low: 16 },
+    { city: "المحلة الكبرى", cityEn: "Mahalla", high: 27, low: 16 },
+    { city: "دمنهور", cityEn: "Damanhur", high: 27, low: 17 },
+    { city: "أسيوط الجديدة", cityEn: "New Asyut", high: 32, low: 18 },
+    { city: "طور سيناء", cityEn: "Tur Sinai", high: 28, low: 19 }
+];
